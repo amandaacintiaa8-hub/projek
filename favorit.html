@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Galeri Dokumentasi | Manda Bakery</title>
+
+    <link rel="stylesheet" href="style-favorit.css">
+</head>
+
+<body>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="header">
+
+        <a class="brand" href="index.html">
+
+            <span class="logo">♧</span>
+
+            <span>
+                Manda
+                <br>
+                Bakery
+            </span>
+
+        </a>
+
+
+        <!-- MENU NAVIGASI -->
+        <nav aria-label="Navigasi utama">
+
+            <a href="index.html">Home</a>
+            <a href="produk.html">Produk</a>
+            <a href="tentang.html">Tentang Kami</a>
+            <a href="kontak.html">Kontak</a>
+
+        </nav>
+
+
+        <!-- ICON -->
+        <div class="icons">
+
+            <a href="favorit.html" aria-label="Galeri">♡</a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="wrap">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <p class="eyebrow">
+                A little collection of sweet moments
+            </p>
+
+            <h1>Galeri Manda Bakery</h1>
+
+            <p class="intro">
+                Kumpulan momen manis, mulai dari kreasi kue,
+                suasana toko, sampai proses di balik setiap sajian.
+            </p>
+
+            <a class="btn" href="#koleksi">
+                Lihat Dokumentasi
+            </a>
+
+        </section>
+
+
+        <!-- FORM UPLOAD FOTO -->
+        <section class="upload-panel" aria-labelledby="upload-title">
+
+            <div class="upload-copy">
+
+                <p class="eyebrow">
+                    Simpan kenangan
+                </p>
+
+                <h2 id="upload-title">
+                    Tambahkan foto dokumentasi
+                </h2>
+
+                <p>
+                    Unggah foto kue, toko bakery, proses pembuatan,
+                    atau momen lainnya. Foto akan tersimpan
+                    di browser perangkat ini.
+                </p>
+
+            </div>
+
+
+            <form id="photoForm" class="upload-form">
+
+                <label for="photoInput">Pilih foto</label>
+
+                <input
+                    id="photoInput"
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    required
+                >
+
+                <label for="photoCategory">Kategori foto</label>
+
+                <select id="photoCategory">
+
+                    <option value="Semua">Pilih kategori</option>
+                    <option value="Kreasi Kue">Kreasi Kue</option>
+                    <option value="Toko Bakery">Toko Bakery</option>
+                    <option value="Proses">Proses Pembuatan</option>
+                    <option value="Momen">Momen</option>
+
+                </select>
+
+                <label for="photoCaption">
+                    Keterangan foto 
+                </label>
+
+                <input
+                    id="photoCaption"
+                    type="text"
+                    maxlength="70"
+                    placeholder="Contoh: Freshly baked today"
+                >
+
+                <button class="btn" type="submit">
+                    ＋ Simpan ke Galeri
+                </button>
+
+                <p class="small" id="uploadStatus" aria-live="polite">
+                    Format gambar: JPG, PNG, atau WEBP.
+                </p>
+
+            </form>
+
+        </section>
+
+
+        <!-- GALERI DOKUMENTASI -->
+        <section id="koleksi" class="gallery-section">
+
+            <!-- JUDUL GALERI -->
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        Our sweet memories
+                    </p>
+
+                    <h2>Dokumentasi Kami</h2>
+
+                    <p class="section-subtitle">
+                        Setiap foto punya cerita tersendiri.
+                    </p>
+
+                </div>
+
+                <button
+                    id="clearAll"
+                    class="text-button"
+                    type="button"
+                >
+                    Hapus semua foto
+                </button>
+
+            </div>
+
+
+            <!-- FILTER KATEGORI -->
+            <div class="filters" aria-label="Filter kategori galeri">
+
+                <button class="filter active" type="button" data-filter="Semua">
+                    Semua
+                </button>
+
+                <button class="filter" type="button" data-filter="Kreasi Kue">
+                    Kreasi Kue
+                </button>
+
+                <button class="filter" type="button" data-filter="Toko Bakery">
+                    Toko Bakery
+                </button>
+
+                <button class="filter" type="button" data-filter="Proses">
+                    Proses
+                </button>
+
+                <button class="filter" type="button" data-filter="Momen">
+                    Momen
+                </button>
+
+            </div>
+
+
+            <!-- TEMPAT FOTO GALERI -->
+            <div id="galleryGrid" class="gallery-grid">
+
+                <div class="empty-state" id="emptyState">
+
+                    <div class="empty-icon">♡</div>
+
+                    <h3>Galeri masih kosong</h3>
+
+                    <p>
+                        Mulai isi galeri dengan foto kue favorit,
+                        tampilan toko, atau dokumentasi bakery lainnya.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>© 2026 Manda Bakery. Sweet moments, freshly baked ♡</p>
+
+    </footer>
+
+
+    <!-- POPUP FOTO -->
+    <dialog id="photoDialog" class="photo-dialog">
+
+        <button
+            class="dialog-close"
+            id="closeDialog"
+            type="button"
+            aria-label="Tutup"
+        >
+            ×
+        </button>
+
+        <img
+            id="dialogImage"
+            alt="Foto dokumentasi Manda Bakery"
+        >
+
+        <div class="dialog-caption" id="dialogCaption"></div>
+
+    </dialog>
+
+    </body>
+    </html>
